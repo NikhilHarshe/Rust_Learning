@@ -1,0 +1,6 @@
+# Rust build output
+/target/
+**/target/
+
+# Standalone rustc output
+/first_program/main
