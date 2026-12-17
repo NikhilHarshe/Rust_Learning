@@ -34,19 +34,62 @@
 //     println!("Ip address is {} of kind {:?}", ip.address, ip.kind);
 // }
 
-#[derive(Debug)]
+// #[derive(Debug)]
 
-enum IpAddrKind {
-    V4(String),
-    V6(String),
+// enum IpAddrKind {
+//     V4(String),
+//     V6(String),
+// }
+
+// fn main() {
+//     let home = IpAddrKind::V4(String::from("127.0.0.1"));
+
+//     route(home);
+// }
+
+// fn route(ip: IpAddrKind) {
+//     println!("Routing request to {:?}", ip);
+// }
+
+
+#[derive(Debug)]
+enum UsState {
+    Alaska,
+    mesi,
+}
+
+enum Coin {
+    Penny,
+    Nickel,
+    Dime,
+    Quarter(UsState)
 }
 
 fn main() {
-    let home = IpAddrKind::V4(String::from("127.0.0.1"));
+    let new_coin = Coin::Penny;
+    let coin_value = value_in_cents(&new_coin);
+    println!("Coin value is {coin_value}");
 
-    route(home);
+    let new_coin = Coin::Quarter(UsState::Alaska);
+    let coin_value = value_in_cents(&new_coin);
+    println!("Coin value is {coin_value}");
 }
 
-fn route(ip: IpAddrKind) {
-    println!("Routing request to {:?}", ip);
+fn value_in_cents(coin: &Coin) -> u8 {
+    match coin {
+        Coin::Penny => {
+            println!("This is Penny");
+            1
+        }
+        Coin::Nickel => 5,
+        Coin::Dime => 10,
+        Coin::Quarter(UsState::Alaska) => {
+            println!("Got Querter of Alaska");
+            30
+        }
+        Coin::Quarter(state) => {
+            println!("Got Quarter of value {:?}", state);
+            30
+        }
+    }
 }
